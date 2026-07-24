@@ -1,7 +1,8 @@
 async function waibuMpaThemeAfterInjectScripts ({ items, req }) {
-  const { readJson } = this.app.bajo
+  const { fromJson } = this.app.bajo
   const { filter, isString, map } = this.app.lib._
-  const all = filter(readJson(`${this.dir.pkg}/lib/libs.json`), f => this.config.plugins.includes(f.prefix))
+  const json = await fromJson(`${this.dir.pkg}/lib/libs.json`, { readFromFile: true })
+  const all = filter(json, f => this.config.plugins.includes(f.prefix))
   for (const a of all) {
     const scripts = isString(a.scripts) ? [a.scripts] : a.scripts
     items.push(...map(scripts, s => `${this.ns}.virtual:/${a.prefix}${s}`))
